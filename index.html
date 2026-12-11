@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Untuk Echi</title>
+<style>
+  body { margin:0; min-height:100vh; display:grid; place-items:center;
+         background:#27314f; color:#2b2433; font-family:Georgia, serif; }
+  main { width:min(90%, 480px); margin:32px 0; padding:32px; box-sizing:border-box;
+         background:#fffafc; border-top:14px solid #e8567c; border-radius:6px; }
+  h1 { margin-top:0; font-style:italic; color:#b52a55; }
+  p { line-height:1.7; }
+  button { font:inherit; padding:10px 20px; margin:6px; border:2px solid #b52a55;
+           border-radius:30px; background:#b52a55; color:#fff; cursor:pointer; }
+  button.kedua { background:transparent; color:#b52a55; }
+  [hidden] { display:none; }
+  main { position:relative; z-index:1; }
+  .duo { display:flex; justify-content:center; align-items:flex-end; gap:12px; text-align:center; }
+  .teman { animation:lompat 1.2s ease-in-out infinite; }
+  .teman div { font-size:56px; }
+  .teman:last-child { animation-delay:.6s; }
+  .cinta { font-size:28px; align-self:center; animation:detak .8s infinite alternate; }
+  .hati { position:fixed; bottom:-40px; pointer-events:none; animation:naik 6s linear forwards; }
+  @keyframes lompat { 50% { transform:translateY(-14px) rotate(6deg); } }
+  @keyframes detak { to { transform:scale(1.4); } }
+  @keyframes naik { to { transform:translateY(-110vh) rotate(40deg); } }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; } .hati { display:none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="duo">
+    <div class="teman"><div>🐰</div>Echi</div>
+    <span class="cinta">💗</span>
+    <div class="teman"><div>🐻</div>Rifqi</div>
+  </div>
+  <h1>Hai, Echi 💌</h1>
+  <div id="awal">
+    <p>Ada surat buat kamu.</p>
+    <button onclick="buka()">Buka surat</button>
+  </div>
+  <div id="surat" hidden>
+    <p>Semangat ngerjain tugasnya sayang! 📚✨</p><p>Pelan-pelan aja, satu per satu. Aku yakin kamu bisa.</p><p>Jangan lupa minum dan istirahat sebentar kalau capek ya.</p>
+    <p>Dari, Rifqi</p>
+    <button onclick="alasanBaru()">Minta semangat lagi 💪</button>
+    <p id="alasan" aria-live="polite"></p>
+    <hr>
+    <p>kalo udah selsai praktek kencan ya sayang?</p>
+    <button onclick="mau()">Mau!</button>
+    <button class="kedua" onclick="nanti()">wajib mau</button>
+    <p id="jawab" aria-live="polite"></p>
+  </div>
+</main>
+<script>
+  // Ganti kalimat alasan di baris "daftar" di bawah ini
+  const daftar = ["Ayo Echi, kamu pasti bisa! 💪", "Satu tugas selesai, satu beban hilang 🎉", "Capek itu wajar, istirahat dulu terus lanjut 🌷", "Rifqi dukung kamu dari sini 🐻💗"];
+  let i = 0;
+  const el = id => document.getElementById(id);
+  function buka() { el("awal").hidden = true; el("surat").hidden = false; }
+  function alasanBaru() { el("alasan").textContent = daftar[i++ % daftar.length]; }
+  function mau() { el("jawab").textContent = "Yeay! Sampai ketemu ya ❤️"; }
+  function nanti() { el("jawab").textContent = "Oke, santai aja. Kabarin aku ya 😊"; }
+  function hati(x) {
+    const h = document.createElement("span");
+    h.className = "hati";
+    h.textContent = ["💖","💕","🌸","✨"][Math.floor(Math.random()*4)];
+    h.style.left = (x ?? Math.random()*95) + "vw";
+    h.style.fontSize = 16 + Math.random()*22 + "px";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+  }
+  setInterval(hati, 600);
+  const asli = mau;
+  mau = () => { asli(); for (let n = 0; n < 40; n++) setTimeout(hati, n*60); };
+</script>
+</body>
+</html>
